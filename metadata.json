@@ -1,0 +1,6 @@
+{
+  "name": "ChantierSpec",
+  "description": "Cahier de spécifications techniques et fonctionnelles (export Excel/CSV) pour marketplace B2B/C2C de transport et location d'engins BTP sans flotte propre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
