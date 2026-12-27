@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   Check,
+  Code2,
 } from 'lucide-react';
 import { INITIAL_SPEC_REQUIREMENTS } from './data/btpSpecs';
 import { SpecRequirement, SpecStatus, ViewId } from './types/specs';
@@ -20,6 +21,7 @@ import { AntiBypassView } from './components/AntiBypassView';
 import { RiskDisputeView } from './components/RiskDisputeView';
 import { FieldSupportView } from './components/FieldSupportView';
 import { SecurityRbacView } from './components/SecurityRbacView';
+import { MvpCodeView } from './components/MvpCodeView';
 import { SpecDetailDrawer } from './components/SpecDetailDrawer';
 import { AddSpecModal } from './components/AddSpecModal';
 import {
@@ -74,6 +76,12 @@ const NAV_ITEMS: NavItem[] = [
     shortDesc: 'Chiffrement, 8 rôles & purges',
     icon: Lock,
   },
+  {
+    id: 'mvp',
+    label: 'Code MVP (28 P0)',
+    shortDesc: 'Next.js, PostGIS & ZIP',
+    icon: Code2,
+  },
 ];
 
 type OverridesMap = Record<string, Partial<SpecRequirement>>;
@@ -97,7 +105,7 @@ function loadCustomSpecs(): SpecRequirement[] {
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ViewId>('matrix');
+  const [activeView, setActiveView] = useState<ViewId>('mvp');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [overrides, setOverrides] = useState<OverridesMap>(() => loadOverrides());
   const [customSpecs, setCustomSpecs] = useState<SpecRequirement[]>(() =>
@@ -351,6 +359,7 @@ export default function App() {
           {activeView === 'risks' && <RiskDisputeView />}
           {activeView === 'field' && <FieldSupportView />}
           {activeView === 'security' && <SecurityRbacView />}
+          {activeView === 'mvp' && <MvpCodeView />}
         </main>
       </div>
 

@@ -4,7 +4,8 @@ export type ViewId =
   | 'antibypass'
   | 'risks'
   | 'field'
-  | 'security';
+  | 'security'
+  | 'mvp';
 
 export type PriorityLevel = 'P0' | 'P1' | 'P2';
 
